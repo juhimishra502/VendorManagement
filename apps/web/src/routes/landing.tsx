@@ -153,7 +153,7 @@ function Hero() {
             </a>
           </div>
           <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-forest-500">
-            {["Enterprise-grade security", "SOC 2 Type II compliant", "Loved by 500+ enterprises"].map((t) => (
+            {["Role-based access", "Full audit trail", "Built for Indian GST and MSME rules"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-100 text-emerald-700">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
@@ -368,7 +368,7 @@ function AttentionSection() {
           </Link>
         </div>
         <div className="mt-10 overflow-hidden rounded-2xl border border-forest-100 bg-white shadow-sm">
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Vendors requiring attention">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead>
                 <tr className="border-b border-forest-100 bg-cream-50 text-xs font-semibold uppercase tracking-wide text-forest-500">

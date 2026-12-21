@@ -24,11 +24,11 @@ const testDefaults = process.env.NODE_ENV === "test"
 const renderUrl = process.env.RENDER_EXTERNAL_URL;
 const renderDefaults = renderUrl ? { BETTER_AUTH_URL: renderUrl, CORS_ORIGIN: renderUrl } : {};
 
-const environment = {
+const environment: Record<string, string | undefined> = {
   ...testDefaults,
   ...renderDefaults,
   ...process.env,
-  DATABASE_URL: process.env.DATABASE_URL?.replace(/^["']|["']$/g, ""),
 };
+environment.DATABASE_URL = environment.DATABASE_URL?.replace(/^["']|["']$/g, "");
 
 export const env = envSchema.parse(environment);

@@ -141,9 +141,9 @@ export function VendorPortalPage() {
     event.preventDefault();
     setFormError(null);
     setOk(false);
-    // Drop empty optional capability fields so they don't coerce (e.g. leadTimeDays "").
+    // Drop empty optional fields so they don't coerce (e.g. leadTimeDays "") or fail a minimum length.
     const cleaned: Record<string, unknown> = { ...form };
-    for (const k of CAPABILITY_KEYS) if (!String(cleaned[k] ?? "").trim()) delete cleaned[k];
+    for (const k of ["contactPhone", ...CAPABILITY_KEYS]) if (!String(cleaned[k] ?? "").trim()) delete cleaned[k];
     const parsed = submitOnboardingSchema.safeParse(cleaned);
     if (!parsed.success) {
       setFormError(parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join(" · "));
