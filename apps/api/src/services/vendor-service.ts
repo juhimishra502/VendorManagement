@@ -744,6 +744,13 @@ export async function createVendor(input: CreateVendorInput, actor: AuthContext)
   return getVendorDetail(vendorId, actor);
 }
 
+/** A vendor who signed up without an invitation registers their own company, once per account. */
+export async function selfRegisterVendor(legalName: string, actor: AuthContext): Promise<VendorDetailDTO> {
+  const existing = await prisma.vendor.findFirst({ where: { contactEmail: { equals: actor.email, mode: "insensitive" } } });
+  if (existing) throw new ServiceError(409, "Your account already has an onboarding case");
+  return createVendor({ legalName, contactEmail: actor.email }, actor);
+}
+
 /** Vendor submits company / statutory / bank details into the onboarding case. */
 export async function submitOnboarding(
   vendorId: string,

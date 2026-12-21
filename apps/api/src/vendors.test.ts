@@ -11,6 +11,11 @@ describe("vendor API authorization", () => {
     expect(response.body.success).toBe(false);
   });
 
+  it("rejects unauthenticated vendor self-registration", async () => {
+    const response = await request(app).post("/api/vendors/self-register").send({ legalName: "Acme Industries" });
+    expect(response.status).toBe(401);
+  });
+
   it("rejects unauthenticated vendor creation", async () => {
     const response = await request(app).post("/api/vendors").send({ legalName: "Acme Industries" });
     expect(response.status).toBe(401);

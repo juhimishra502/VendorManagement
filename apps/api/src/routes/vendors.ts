@@ -21,6 +21,7 @@ import { requireAuth, requireRole } from "../middleware/auth.js";
 import {
   completeApproval,
   createVendor,
+  selfRegisterVendor,
   getVendorDetail,
   listDocuments,
   listVendors,
@@ -85,6 +86,16 @@ vendorsRouter.post("/", requireRole("ADMIN", "PROCUREMENT"), async (request, res
     const input = createVendorSchema.parse(request.body);
     const vendor = await createVendor(input, request.auth!);
     response.status(201).json({ success: true, data: vendor });
+  } catch (error) {
+    handleError(error, response);
+  }
+});
+
+// POST /api/vendors/self-register — a vendor who signed up without an invitation starts their own onboarding case
+vendorsRouter.post("/self-register", requireRole("VENDOR"), async (request, response) => {
+  try {
+    const { legalName } = createVendorSchema.pick({ legalName: true }).parse(request.body);
+    response.status(201).json({ success: true, data: await selfRegisterVendor(legalName, request.auth!) });
   } catch (error) {
     handleError(error, response);
   }

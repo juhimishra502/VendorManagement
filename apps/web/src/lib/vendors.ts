@@ -16,6 +16,10 @@ export function listVendors(): Promise<VendorSummaryDTO[]> {
   return apiFetch<VendorSummaryDTO[]>("/api/vendors");
 }
 
+export function selfRegisterVendor(legalName: string): Promise<VendorDetailDTO> {
+  return apiFetch<VendorDetailDTO>("/api/vendors/self-register", { method: "POST", body: JSON.stringify({ legalName }) });
+}
+
 export function getVendor(id: string): Promise<VendorDetailDTO> {
   return apiFetch<VendorDetailDTO>(`/api/vendors/${id}`);
 }
