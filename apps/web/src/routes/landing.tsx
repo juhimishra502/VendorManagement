@@ -92,7 +92,10 @@ const ArrowRight = () => (
 /* --------------------------------------------------------------------- nav */
 
 function TopBar() {
-  const nav = ["Product", "Solutions", "Resources", "Pricing", "Company"];
+  const nav = [
+    ["Platform", "#platform"],
+    ["How it works", "#workflow"],
+  ];
   return (
     <header className="sticky top-0 z-40 border-b border-forest-100/70 bg-cream-50/80 backdrop-blur">
       <Container className="flex items-center justify-between py-4">
@@ -100,8 +103,8 @@ function TopBar() {
           <Brand size={32} />
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-forest-600 lg:flex">
-          {nav.map((n) => (
-            <a key={n} href="#platform" className="transition-colors hover:text-forest-900">
+          {nav.map(([n, href]) => (
+            <a key={n} href={href} className="transition-colors hover:text-forest-900">
               {n}
             </a>
           ))}
@@ -114,7 +117,7 @@ function TopBar() {
             to="/login"
             className="group inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-900/10 transition-colors hover:bg-indigo-700"
           >
-            Book a Demo <ArrowRight />
+            Get started <ArrowRight />
           </Link>
         </div>
       </Container>
@@ -143,7 +146,7 @@ function Hero() {
               to="/login"
               className="group inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-indigo-900/15 transition-colors hover:bg-indigo-700"
             >
-              Book a Demo <ArrowRight />
+              Get started <ArrowRight />
             </Link>
             <a
               href="#workflow"
@@ -552,7 +555,7 @@ function FinalCta() {
             to="/login"
             className="group inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-7 py-4 text-sm font-semibold text-white shadow-md shadow-indigo-900/15 transition-colors hover:bg-indigo-700"
           >
-            Book a Demo <ArrowRight />
+            Get started <ArrowRight />
           </Link>
           <a
             href="#platform"
